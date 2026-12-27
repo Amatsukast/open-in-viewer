@@ -5,6 +5,10 @@
   "version": "0.1.0",
   "publisher": "amatsukast",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Amatsukast/open-in-viewer.git"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },

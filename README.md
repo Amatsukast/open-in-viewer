@@ -32,9 +32,9 @@ AI のチャットのリンクから .md を開くと、既定のエディター
 
 ## 入れ方
 
-`.vsix` のファイルを、VS Code の拡張機能の画面の「…」→「VSIX からのインストール」で選ぶ。または `code --install-extension open-in-viewer-0.1.0.vsix`。
+[Releases](https://github.com/Amatsukast/open-in-viewer/releases) から `.vsix` をダウンロードして、VS Code の拡張機能の画面の「…」→「VSIX からのインストール」で選ぶ。または `code --install-extension open-in-viewer-0.1.0.vsix`。
 
-`.vsix` を作るとき：`npx @vscode/vsce package --allow-missing-repository --out dist/`
+`.vsix` を作るとき：`npx @vscode/vsce package --out dist/`
 
 ## 作り
 
