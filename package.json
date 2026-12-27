@@ -1,0 +1,352 @@
+{
+  "name": "open-in-viewer",
+  "displayName": "Open in Viewer",
+  "description": "画像・動画・音・HTML・.blend を、VS Code の中でなく、いつものアプリで開く。エクスプローラーのクリックでも、AI のチャットのリンクでも効く。拡張子ごとにオン・オフできる。",
+  "version": "0.1.0",
+  "publisher": "amatsukast",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "image",
+    "video",
+    "html",
+    "external",
+    "viewer"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "openInViewer.image",
+        "displayName": "別のアプリで開く（画像）",
+        "selector": [
+          {
+            "filenamePattern": "*.png"
+          },
+          {
+            "filenamePattern": "*.jpg"
+          },
+          {
+            "filenamePattern": "*.jpeg"
+          },
+          {
+            "filenamePattern": "*.webp"
+          },
+          {
+            "filenamePattern": "*.gif"
+          },
+          {
+            "filenamePattern": "*.bmp"
+          },
+          {
+            "filenamePattern": "*.avif"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "openInViewer.video",
+        "displayName": "別のアプリで開く（動画・音）",
+        "selector": [
+          {
+            "filenamePattern": "*.mp4"
+          },
+          {
+            "filenamePattern": "*.webm"
+          },
+          {
+            "filenamePattern": "*.mov"
+          },
+          {
+            "filenamePattern": "*.mkv"
+          },
+          {
+            "filenamePattern": "*.avi"
+          },
+          {
+            "filenamePattern": "*.m4v"
+          },
+          {
+            "filenamePattern": "*.mp3"
+          },
+          {
+            "filenamePattern": "*.wav"
+          },
+          {
+            "filenamePattern": "*.ogg"
+          },
+          {
+            "filenamePattern": "*.flac"
+          },
+          {
+            "filenamePattern": "*.m4a"
+          },
+          {
+            "filenamePattern": "*.opus"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "openInViewer.blender",
+        "displayName": "別のアプリで開く（.blend）",
+        "selector": [
+          {
+            "filenamePattern": "*.blend"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "openInViewer.openHtmlSource",
+        "title": "ソースで開く"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "openInViewer.openHtmlSource",
+          "when": "resourceExtname == .html || resourceExtname == .HTML || resourceExtname == .htm || resourceExtname == .HTM",
+          "group": "navigation@9"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "openInViewer.openHtmlSource",
+          "when": "false"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "openInViewer.openHtmlSource",
+          "when": "resourceExtname == .html || resourceExtname == .HTML || resourceExtname == .htm || resourceExtname == .HTM",
+          "group": "1_open"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Open in Viewer",
+      "properties": {
+        "openInViewer.imageApp": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "order": 1,
+          "description": "画像を開くアプリの場所（実行ファイルの絶対パス）。空なら、OS の既定のアプリ。"
+        },
+        "openInViewer.imageExtensions": {
+          "type": "object",
+          "default": {
+            "png": true,
+            "jpg": true,
+            "jpeg": true,
+            "webp": true,
+            "gif": true,
+            "bmp": true,
+            "avif": true
+          },
+          "properties": {
+            "png": {
+              "type": "boolean",
+              "default": true,
+              "description": ".png"
+            },
+            "jpg": {
+              "type": "boolean",
+              "default": true,
+              "description": ".jpg"
+            },
+            "jpeg": {
+              "type": "boolean",
+              "default": true,
+              "description": ".jpeg"
+            },
+            "webp": {
+              "type": "boolean",
+              "default": true,
+              "description": ".webp"
+            },
+            "gif": {
+              "type": "boolean",
+              "default": true,
+              "description": ".gif"
+            },
+            "bmp": {
+              "type": "boolean",
+              "default": true,
+              "description": ".bmp"
+            },
+            "avif": {
+              "type": "boolean",
+              "default": true,
+              "description": ".avif"
+            }
+          },
+          "additionalProperties": false,
+          "order": 2,
+          "description": "画像のうち、クリックで別のアプリに回す拡張子。外した拡張子は、VS Code のふつうの開き方になる。"
+        },
+        "openInViewer.mediaApp": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "order": 3,
+          "description": "動画と音を開くアプリの場所（実行ファイルの絶対パス）。空なら、OS の既定のアプリ。"
+        },
+        "openInViewer.mediaExtensions": {
+          "type": "object",
+          "default": {
+            "mp4": true,
+            "webm": true,
+            "mov": true,
+            "mkv": true,
+            "avi": true,
+            "m4v": true,
+            "mp3": true,
+            "wav": true,
+            "ogg": true,
+            "flac": true,
+            "m4a": true,
+            "opus": true
+          },
+          "properties": {
+            "mp4": {
+              "type": "boolean",
+              "default": true,
+              "description": ".mp4"
+            },
+            "webm": {
+              "type": "boolean",
+              "default": true,
+              "description": ".webm"
+            },
+            "mov": {
+              "type": "boolean",
+              "default": true,
+              "description": ".mov"
+            },
+            "mkv": {
+              "type": "boolean",
+              "default": true,
+              "description": ".mkv"
+            },
+            "avi": {
+              "type": "boolean",
+              "default": true,
+              "description": ".avi"
+            },
+            "m4v": {
+              "type": "boolean",
+              "default": true,
+              "description": ".m4v"
+            },
+            "mp3": {
+              "type": "boolean",
+              "default": true,
+              "description": ".mp3"
+            },
+            "wav": {
+              "type": "boolean",
+              "default": true,
+              "description": ".wav"
+            },
+            "ogg": {
+              "type": "boolean",
+              "default": true,
+              "description": ".ogg"
+            },
+            "flac": {
+              "type": "boolean",
+              "default": true,
+              "description": ".flac"
+            },
+            "m4a": {
+              "type": "boolean",
+              "default": true,
+              "description": ".m4a"
+            },
+            "opus": {
+              "type": "boolean",
+              "default": true,
+              "description": ".opus"
+            }
+          },
+          "additionalProperties": false,
+          "order": 4,
+          "description": "動画と音のうち、クリックで別のアプリに回す拡張子。外した拡張子は、VS Code のふつうの開き方になる。"
+        },
+        "openInViewer.htmlApp": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "order": 5,
+          "description": "HTML を開くアプリの場所（実行ファイルの絶対パス）。空なら、OS の既定のアプリ。"
+        },
+        "openInViewer.htmlExtensions": {
+          "type": "object",
+          "default": {
+            "html": true,
+            "htm": true
+          },
+          "properties": {
+            "html": {
+              "type": "boolean",
+              "default": true,
+              "description": ".html"
+            },
+            "htm": {
+              "type": "boolean",
+              "default": true,
+              "description": ".htm"
+            }
+          },
+          "additionalProperties": false,
+          "order": 6,
+          "description": "HTML のうち、クリックで別のアプリに回す拡張子。外した拡張子は、VS Code のふつうの開き方になる。"
+        },
+        "openInViewer.blendApp": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "order": 7,
+          "description": ".blend を開くアプリの場所（実行ファイルの絶対パス）。空なら、OS の既定のアプリ。"
+        },
+        "openInViewer.blendExtensions": {
+          "type": "object",
+          "default": {
+            "blend": true
+          },
+          "properties": {
+            "blend": {
+              "type": "boolean",
+              "default": true,
+              "description": ".blend"
+            }
+          },
+          "additionalProperties": false,
+          "order": 8,
+          "description": "Blender のファイルのうち、クリックで別のアプリに回す拡張子。外した拡張子は、VS Code のふつうの開き方になる。"
+        },
+        "openInViewer.markdownEditor": {
+          "type": "string",
+          "default": "",
+          "order": 9,
+          "markdownDescription": ".md がテキストエディターで開いたときに、開き直すエディター（viewType）。例: Office Viewer の Markdown Editor は `cweijan.markdownViewer`、VS Code のプレビューは `vscode.markdown.preview.editor`。空なら何もしない。"
+        }
+      }
+    }
+  },
+  "extensionKind": [
+    "ui"
+  ]
+}
